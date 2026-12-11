@@ -6,6 +6,7 @@ import Books from "../pages/Books";
 import BookDetail from "../pages/BookDetail";
 import Admin from "../pages/Admin";
 import UserBooks from "../pages/UserBooks";
+import ProtectedRoute from "../pages/ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
@@ -15,10 +16,15 @@ export const router = createBrowserRouter([
       { index: true, element: <App /> },
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
-      { path: "books", element: <Books /> },
-      { path: "books/:id", element: <BookDetail /> },
-      { path: "admin", element: <Admin /> },
-      { path: "me/books", element: <UserBooks /> },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: "books", element: <Books /> },
+          { path: "books/:id", element: <BookDetail /> },
+          { path: "admin", element: <Admin /> },
+          { path: "me/books", element: <UserBooks /> },
+        ],
+      },
     ],
   },
 ]);
