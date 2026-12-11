@@ -1,8 +1,9 @@
-import { Button, Container, Stack, TextField, Typography } from "@mui/material";
+import { Button, Container, Stack, Typography } from "@mui/material";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginFormFields } from "../zod";
 import { Link } from "react-router";
 import { useForm } from "react-hook-form";
+import InputGroup from "../components/InputGroup";
 
 export default function Login() {
   const {
@@ -25,17 +26,15 @@ export default function Login() {
         <Typography variant="h5" sx={{ textAlign: "center" }}>
           Log In
         </Typography>
-        <TextField
-          label="Email"
-          {...register("email")}
-          error={!!errors.email}
-        />
-        <TextField
+
+        <InputGroup error={errors.email} label="Email" {...register("email")} />
+        <InputGroup
+          error={errors.password}
           label="Password"
           type="password"
           {...register("password")}
-          error={!!errors.password}
         />
+
         <Button type="submit" variant="contained">
           Log In
         </Button>
