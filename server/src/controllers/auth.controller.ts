@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import prisma from "../config/database.js";
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
+import { createUser } from "../service/createUser.js";
 
 dotenv.config();
 
@@ -45,10 +46,7 @@ export async function register(req: Request, res: Response) {
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) return res.status(400).json({ message: "User already exists" });
 
-  const passwordHash = await argon2.hash(password);
-  const user = await prisma.user.create({
-    data: { name, email, passwordHash },
-  });
+  const user = await createUser(email, name, password);
 
   const accessToken = jwt.sign({ id: user.id }, JWT_SECRET, {
     expiresIn: "1d",
