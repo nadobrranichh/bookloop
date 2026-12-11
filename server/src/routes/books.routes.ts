@@ -1,7 +1,13 @@
 import { Router } from "express";
-import { body, query } from "express-validator";
+import { body, param, query } from "express-validator";
 import { validate } from "../middleware/validate.middleware.js";
-import { addBook, getBooks } from "../controllers/books.controller.js";
+import {
+  addBook,
+  deleteBook,
+  getBookById,
+  getBooks,
+  updateBook,
+} from "../controllers/books.controller.js";
 import { authenticateToken } from "../middleware/auth.middleware.js";
 import { uploadCover } from "../config/upload.js";
 
@@ -20,6 +26,14 @@ router.get(
   getBooks,
 );
 
+router.get(
+  "/:id",
+  authenticateToken,
+  param("id").isInt({ min: 1 }),
+  validate,
+  getBookById,
+);
+
 router.post(
   "/",
   authenticateToken,
@@ -34,6 +48,27 @@ router.post(
     .toInt(),
   validate,
   addBook,
+);
+
+router.patch(
+  "/:id",
+  authenticateToken,
+  param("id").isInt({ min: 1 }),
+  body("title").optional().isString().trim().notEmpty(),
+  body("author").optional().isString().trim().notEmpty(),
+  body("genre").optional().isString().trim().notEmpty(),
+  body("language").optional().isString().trim().notEmpty(),
+  body("year").optional().isInt({ min: 1, max: new Date().getFullYear() }),
+  validate,
+  updateBook,
+);
+
+router.delete(
+  "/:id",
+  authenticateToken,
+  param("id").isInt({ min: 1 }),
+  validate,
+  deleteBook,
 );
 
 export default router;
