@@ -43,5 +43,14 @@ export const theme = createTheme({
         },
       },
     },
+    MuiContainer: {
+      styleOverrides: {
+        root: {
+          display: "flex",
+          alignItems: "center",
+          height: "100%",
+        },
+      },
+    },
   },
 });

@@ -16,7 +16,7 @@ export default function Register() {
   });
 
   return (
-    <Container sx={{ display: "flex", alignItems: "center", height: "100%" }}>
+    <Container>
       <Stack
         component={"form"}
         noValidate
