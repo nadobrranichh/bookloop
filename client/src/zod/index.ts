@@ -17,6 +17,16 @@ export const registerSchema = z
     path: ["repeatPassword"],
   });
 
+export const addBookSchema = z.object({
+  title: z.string(),
+  author: z.string(),
+  genre: z.string(),
+  language: z.string(),
+  year: z.number().positive(),
+});
+
 export type LoginFormFields = z.infer<typeof loginSchema>;
 
 export type RegisterFormFields = z.infer<typeof registerSchema>;
+
+export type AddBookFormFields = z.infer<typeof addBookSchema>;
