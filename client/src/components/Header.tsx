@@ -1,9 +1,9 @@
-import { Link, Box, List, Typography, Stack } from "@mui/material";
+import { Link, Box, Typography, Stack } from "@mui/material";
 import { Link as RouterLink } from "react-router";
 import { useUserStore } from "../store/useUserStore";
 
 export default function Header() {
-  const isAdmin = useUserStore((s) => s.user.role === "admin");
+  const isAdmin = useUserStore((s) => s.user.role === "ADMIN");
   return (
     <Box
       component="header"

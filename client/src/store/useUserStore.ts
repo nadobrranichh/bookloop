@@ -1,21 +1,22 @@
 import { create } from "zustand";
 
-type User = {
+export type User = {
   name: string | null;
   email: string | null;
-  role: "user" | "admin" | null;
+  role: "USER" | "ADMIN" | null;
+  id?: number;
 };
 
 type UserStoreState = {
   user: User;
-  login: (user: User) => void;
+  setUser: (user: User) => void;
   logout: () => void;
 };
 
-const emptyUser: User = { email: "hioiiiiI@iiicom", name: null, role: null };
+const emptyUser: User = { email: null, name: null, role: null };
 
 export const useUserStore = create<UserStoreState>()((set) => ({
   user: emptyUser,
-  login: (user) => set({ user }),
+  setUser: (user) => set({ user }),
   logout: () => set({ user: emptyUser }),
 }));
