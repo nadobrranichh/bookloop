@@ -4,6 +4,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Books from "../pages/Books";
 import BookDetail from "../pages/BookDetail";
+import Admin from "../pages/Admin";
 
 export const router = createBrowserRouter([
   {
@@ -15,6 +16,7 @@ export const router = createBrowserRouter([
       { path: "register", element: <Register /> },
       { path: "books", element: <Books /> },
       { path: "books/:id", element: <BookDetail /> },
+      { path: "admin", element: <Admin /> },
     ],
   },
 ]);
