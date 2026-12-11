@@ -3,7 +3,8 @@ import { Link as RouterLink } from "react-router";
 import { useUserStore } from "../store/useUserStore";
 
 export default function Header() {
-  const isAdmin = useUserStore((s) => s.user.role === "ADMIN");
+  const { user } = useUserStore();
+  const isAdmin = user.role === "ADMIN";
   return (
     <Box
       component="header"
@@ -44,8 +45,15 @@ export default function Header() {
             height: "2.5rem",
             borderRadius: "50%",
             aspectRatio: "1 / 1",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
           }}
-        />
+        >
+          <Typography color="primary">
+            {user.name?.slice(0, 1).toUpperCase()}
+          </Typography>
+        </Box>
       </Stack>
     </Box>
   );
