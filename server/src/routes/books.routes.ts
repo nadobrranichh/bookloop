@@ -37,7 +37,6 @@ router.get(
 router.post(
   "/",
   authenticateToken,
-  uploadCover.single("cover"),
   requiredString("title"),
   requiredString("author"),
   requiredString("genre"),

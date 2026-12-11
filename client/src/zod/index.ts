@@ -22,7 +22,7 @@ export const addBookSchema = z.object({
   author: z.string(),
   genre: z.string(),
   language: z.string(),
-  year: z.number().positive(),
+  year: z.string(),
 });
 
 export type LoginFormFields = z.infer<typeof loginSchema>;

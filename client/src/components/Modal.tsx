@@ -29,7 +29,7 @@ export default function Modal({ open, onClose, children }: ModalProps) {
         bgcolor: "rgba(0, 0, 0, 0.3)",
       }}
     >
-      {children}
+      <Box onClick={(e) => e.stopPropagation()}>{children}</Box>
     </Box>,
     document.body,
   );
