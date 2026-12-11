@@ -3,9 +3,19 @@ import BookItem from "../components/BookItem";
 import { useState } from "react";
 import AddBookForm from "../components/AddBookForm";
 import Modal from "../components/Modal";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { requestInit, sendRequest } from "../http";
+import type { PartialBook } from "../types";
 
 export default function UserBooks() {
   const [isAdding, setIsAdding] = useState(false);
+
+  const { data, isPending } = useQuery({
+    queryKey: ["books", "me"],
+    queryFn: (): Promise<{ books: PartialBook[] }> =>
+      sendRequest(`/me/books`, requestInit("GET", {})),
+    placeholderData: keepPreviousData,
+  });
 
   return (
     <Container
@@ -29,19 +39,17 @@ export default function UserBooks() {
       </Box>
 
       <Grid container spacing={4} sx={{ width: "100%" }}>
-        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-          <BookItem />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-          <BookItem />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-          <BookItem />
-        </Grid>
+        {!isPending &&
+          data &&
+          data.books.map((book) => (
+            <Grid key={book.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+              <BookItem book={book} />
+            </Grid>
+          ))}
       </Grid>
 
       <Modal open={isAdding} onClose={() => setIsAdding(false)}>
-        <AddBookForm />
+        <AddBookForm onDone={() => setIsAdding(false)} />
       </Modal>
     </Container>
   );

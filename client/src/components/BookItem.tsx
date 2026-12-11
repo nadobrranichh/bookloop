@@ -1,9 +1,10 @@
 import { Box, Card, Typography } from "@mui/material";
 import { Link } from "react-router";
+import type { PartialBook } from "../types";
 
-export default function BookItem() {
+export default function BookItem({ book }: { book: PartialBook }) {
   return (
-    <Link to="/" style={{ textDecoration: "none" }}>
+    <Link to={`/books/${book.id}`} style={{ textDecoration: "none" }}>
       <Card
         sx={{
           cursor: "pointer",
@@ -24,8 +25,8 @@ export default function BookItem() {
           book cover
         </Box>
         <Box sx={{ p: 2 }}>
-          <Typography variant="h6">Book title</Typography>
-          <Typography>Author: Book Author</Typography>
+          <Typography variant="h6">{book.title}</Typography>
+          <Typography>Author: {book.author}</Typography>
         </Box>
       </Card>
     </Link>
