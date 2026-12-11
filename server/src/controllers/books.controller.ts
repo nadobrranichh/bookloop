@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import prisma from "../config/database.js";
+import { matchedData } from "express-validator";
+import { unlink } from "node:fs/promises";
 
 export async function getBooks(req: Request, res: Response) {
   if (!req.user) return res.status(401).json({ message: "Not authenticated" });
@@ -31,4 +33,34 @@ export async function getBooks(req: Request, res: Response) {
     totalPages: Math.ceil(total / limit),
     total,
   });
+}
+
+export async function addBook(req: Request, res: Response) {
+  if (!req.user) return res.status(401).json({ message: "Not authenticated" });
+
+  const { title, author, genre, language, year } = matchedData<{
+    title: string;
+    author: string;
+    genre: string;
+    language: string;
+    year: number;
+  }>(req);
+
+  try {
+    const book = await prisma.book.create({
+      data: {
+        title,
+        author,
+        genre,
+        language,
+        year,
+        imageUrl: req.file?.filename ?? null,
+        ownerId: req.user.id,
+      },
+    });
+    return res.status(201).json({ book });
+  } catch (error) {
+    if (req.file) await unlink(req.file.path);
+    throw error;
+  }
 }
