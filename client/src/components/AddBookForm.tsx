@@ -3,20 +3,38 @@ import { Button, Card, Stack, Typography } from "@mui/material";
 import { useForm } from "react-hook-form";
 import InputGroup from "./InputGroup";
 import { addBookSchema, type AddBookFormFields } from "../zod";
+import { useMutation } from "@tanstack/react-query";
+import { queryClient, requestInit, sendRequest } from "../http";
 
-export default function AddBookForm() {
+export default function AddBookForm({ onDone }: { onDone: () => void }) {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<AddBookFormFields>({
     resolver: zodResolver(addBookSchema),
-    defaultValues: { title: "", author: "", genre: "", language: "", year: 0 },
+    defaultValues: {
+      title: "",
+      author: "",
+      genre: "",
+      language: "",
+      year: "0",
+    },
   });
+
+  const { mutate } = useMutation({
+    mutationFn: (data) => sendRequest("/books", requestInit("POST", data)),
+    onSuccess: () => {
+      onDone();
+      queryClient.invalidateQueries({ queryKey: ["books", "me"] });
+    },
+  });
+
   return (
     <Card sx={{ p: 3 }}>
       <Stack
         component={"form"}
+        onSubmit={handleSubmit((data: AddBookFormFields) => mutate(data))}
         spacing={2}
         sx={{ width: { xs: 250, md: 360 } }}
       >
@@ -41,7 +59,9 @@ export default function AddBookForm() {
           label="Year"
           {...register("year")}
         />
-        <Button variant="contained">Add</Button>
+        <Button type="submit" variant="contained">
+          Add
+        </Button>
       </Stack>
     </Card>
   );
