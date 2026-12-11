@@ -8,7 +8,8 @@ export async function getBooks(req: Request, res: Response) {
 
   const page = Number(req.query.page) || 1;
   const limit = Math.min(30, Math.max(1, Number(req.query.limit) || 10));
-  const search = String(req.query.search);
+  const search =
+    typeof req.query.search === "string" ? req.query.search.trim() : "";
 
   const where = search
     ? {
@@ -68,7 +69,7 @@ export async function addBook(req: Request, res: Response) {
         genre,
         language,
         year,
-        imageUrl: req.file?.filename ?? null,
+        imageUrl: "",
         ownerId: req.user.id,
       },
     });
