@@ -27,6 +27,7 @@ router.post(
 router.delete(
   "/users/:id",
   authenticateToken,
+  requireAdmin,
   param("id").isInt({ min: 1 }),
   validate,
   deleteUser,

@@ -31,5 +31,8 @@ export async function deleteUser(req: Request, res: Response) {
   const { count } = await prisma.user.deleteMany({ where: { id: idToDelete } });
   if (count === 0) return res.status(404).json({ message: "User not found" });
 
-  return res.status(200);
+  return res.json({
+    message: "User deleted successfully",
+    id: idToDelete,
+  });
 }

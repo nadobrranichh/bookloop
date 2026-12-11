@@ -9,5 +9,6 @@ export async function createUser(
   const passwordHash = await argon2.hash(password);
   return prisma.user.create({
     data: { name, email, passwordHash },
+    select: { id: true, email: true, name: true, role: true },
   });
 }
