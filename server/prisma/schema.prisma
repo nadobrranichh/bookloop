@@ -11,3 +11,33 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String
+  role Role @default(USER)
+  passwordHash String
+
+  books Book[]
+}
+
+model Book {
+  id Int @id @default(autoincrement())
+  title String
+  author String
+  genre String
+  language String
+  year Int
+  imageUrl String?
+  ownerId Int
+
+  user User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+}
