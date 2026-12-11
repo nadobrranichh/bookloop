@@ -1,11 +1,5 @@
 import { create } from "zustand";
-
-export type User = {
-  name: string | null;
-  email: string | null;
-  role: "USER" | "ADMIN" | null;
-  id?: number;
-};
+import type { User } from "../types";
 
 type UserStoreState = {
   user: User;
