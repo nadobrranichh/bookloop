@@ -3,6 +3,7 @@ import App from "../App";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Books from "../pages/Books";
+import BookDetail from "../pages/BookDetail";
 
 export const router = createBrowserRouter([
   {
@@ -13,6 +14,7 @@ export const router = createBrowserRouter([
       { path: "login", element: <Login /> },
       { path: "register", element: <Register /> },
       { path: "books", element: <Books /> },
+      { path: "books/:id", element: <BookDetail /> },
     ],
   },
 ]);
